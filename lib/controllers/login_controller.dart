@@ -29,7 +29,7 @@ class LoginController extends GetxController {
         },
       );
 
-      isloading.value = false;
+
 
       if (response.statusCode == 200) {
         final loginModel = loginModelFromJson(response.body);
@@ -44,6 +44,8 @@ class LoginController extends GetxController {
       } else {
         Get.snackbar("gagal", "cek internet connection");
       }
+
+      isloading.value = false;
     } catch (e) {
       isloading.value = false;
       Get.snackbar("gagal", e.toString());

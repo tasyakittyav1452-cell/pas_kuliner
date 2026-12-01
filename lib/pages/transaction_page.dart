@@ -15,77 +15,86 @@ class TransactionPage extends StatelessWidget {
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Gambar makanan.
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.asset(
-                controller.food.image,
-                height: 180,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                const Icon(Icons.restaurant, size: 80, color: Colors.orange),
-              ),
-            ),
-            const SizedBox(height: 15),
+      body: Column(
+        children: [
+          // Daftar semua menu, masing-masing punya kolom jumlah.
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(15),
+              itemCount: controller.listFood.length,
+              itemBuilder: (context, index) {
+                final food = controller.listFood[index];
 
-            // Nama dan harga.
-            Text(
-              controller.food.name,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              'Harga: Rp${controller.food.price}',
-              style: const TextStyle(fontSize: 16),
-            ),
-            const SizedBox(height: 10),
+                return Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  child: ListTile(
+                    leading: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        food.image,
+                        width: 60,
+                        height: 60,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) =>
+                        const Icon(Icons.restaurant,
+                            size: 40, color: Colors.orange),
+                      ),
+                    ),
+                    title: Text(
+                      food.name,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Text('Rp${food.price}\n${food.description}'),
+                    isThreeLine: true,
 
-            // Deskripsi.
-            Text(
-              controller.food.description,
-              style: const TextStyle(color: Colors.grey),
+                    // Kolom jumlah beli untuk menu ini.
+                    trailing: SizedBox(
+                      width: 60,
+                      child: TextField(
+                        controller: controller.jumlahControllers[index],
+                        keyboardType: TextInputType.number,
+                        textAlign: TextAlign.center,
+                        decoration: const InputDecoration(
+                          border: OutlineInputBorder(),
+                          labelText: 'Qty',
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
-            const SizedBox(height: 25),
+          ),
 
-            // Input jumlah.
-            const Text(
-              'Jumlah Pesanan',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: controller.quantityController,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: 'Masukkan jumlah pesanan',
-              ),
-            ),
-            const SizedBox(height: 30),
-
-            // Tombol Bayar.
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                onPressed: () {
-                  controller.bayar();
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
-                  foregroundColor: Colors.white,
+          // Info aturan diskon dan tombol Bayar.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: Column(
+              children: [
+                const Text(
+                  'Diskon: di bawah Rp500.000 = 3%, Rp500.000 - Rp1.000.000 = 4%, di atas Rp1.000.000 = 5%',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey, fontSize: 12),
                 ),
-                child: const Text('Bayar'),
-              ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      controller.bayar();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: const Text('Bayar'),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
