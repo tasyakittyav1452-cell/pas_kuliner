@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'pages/login_page.dart';
+import 'package:get/get.dart';
+import 'routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,17 +11,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    // GetMaterialApp = MaterialApp versi GetX.
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Aplikasi Kuliner',
-      theme: ThemeData(
-        primarySwatch: Colors.orange,
-        scaffoldBackgroundColor: Colors.white,
-        useMaterial3: true,
-      ),
-      home: const LoginPage(),
+      initialRoute: Routes.login,
+      getPages: Routes.myPages,
     );
   }
 }
-
-
