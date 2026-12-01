@@ -27,7 +27,10 @@ class _MainMenuState extends State<MainMenu> {
   Widget build(BuildContext context) {
     return Scaffold(
       // Menampilkan halaman sesuai indeks yang dipilih.
-      body: pages[selectedIndex],
+      body: IndexedStack(
+        index: selectedIndex,
+        children: pages,
+      ),
 
       // Membuat navigasi bawah.
       bottomNavigationBar: BottomNavigationBar(

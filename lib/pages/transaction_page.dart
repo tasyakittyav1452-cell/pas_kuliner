@@ -50,6 +50,31 @@ class _TransactionPageState extends State<TransactionPage> {
     });
   }
 
+  // Menampilkan rincian pembayaran saat tombol Bayar ditekan.
+  void bayar() {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Rincian Pembayaran'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            paymentRow('Subtotal', formatRupiah(subtotal)),
+            paymentRow('PPN (5%)', formatRupiah(ppn)),
+            const Divider(),
+            paymentRow('Total Bayar', formatRupiah(total), isBold: true),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void dispose() {
     // Membersihkan controller input.
@@ -70,6 +95,20 @@ class _TransactionPageState extends State<TransactionPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Center(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.asset(
+                  widget.food.image,
+                  height: 180,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.restaurant, size: 80, color: Colors.orange),
+                ),
+              ),
+            ),
+            const SizedBox(height: 15),
             // Menampilkan nama makanan.
             Text(
               widget.food.name,
@@ -87,6 +126,12 @@ class _TransactionPageState extends State<TransactionPage> {
             ),
 
             const SizedBox(height: 25),
+
+            // Deskripsi makanan.
+            Text(
+              widget.food.description,
+              style: const TextStyle(color: Colors.grey),
+            ),
 
             // Input jumlah pesanan.
             const Text(
@@ -108,45 +153,19 @@ class _TransactionPageState extends State<TransactionPage> {
 
             const SizedBox(height: 30),
 
-            // Menampilkan rincian pembayaran.
-            const Text(
-              'Rincian Pembayaran',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            const SizedBox(height: 30),
 
-            const SizedBox(height: 15),
-
-            paymentRow('Subtotal', formatRupiah(subtotal)),
-            paymentRow('PPN (5%)', formatRupiah(ppn)),
-
-            const Divider(height: 30),
-
-            paymentRow(
-              'Total Pembayaran',
-              formatRupiah(total),
-              isBold: true,
-            ),
-
-            // Tombol menyelesaikan transaksi.
+            // Tombol Bayar.
             SizedBox(
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Transaksi berhasil dihitung!'),
-                    ),
-                  );
-                },
+                onPressed: bayar,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.orange,
                   foregroundColor: Colors.white,
                 ),
-                child: const Text('Selesaikan Transaksi'),
+                child: const Text('Bayar'),
               ),
             ),
           ],

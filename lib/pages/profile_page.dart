@@ -20,12 +20,7 @@ class ProfilePage extends StatelessWidget {
               // Menampilkan foto profil.
               const CircleAvatar(
                 radius: 65,
-                backgroundColor: Colors.orange,
-                child: Icon(
-                  Icons.person,
-                  size: 75,
-                  color: Colors.white,
-                ),
+                backgroundImage: AssetImage('assets/images/profil.png'),
               ),
 
               const SizedBox(height: 20),
@@ -83,7 +78,7 @@ class ProfilePage extends StatelessWidget {
                         ),
                         title: Text('Tentang Saya'),
                         subtitle: Text(
-                          'Saya adalah siswa PPLG yang sedang belajar pemrograman'
+                          'Saya adalah siswa PPLG yang sedang belajar pemrograman '
                               'dan pengembangan aplikasi dengan ide ide yang ada pada otak saya.',
                         ),
                       ),

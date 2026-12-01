@@ -15,7 +15,7 @@ class _FeatPageState extends State<FeatPage> {
   final TeamController teamController = TeamController();
 
   // Menyimpan proses pengambilan data tim.
-  late Future<List<TeamModel>> futureTeams;
+  late Future<List<Team>> futureTeams;
 
   @override
   void initState() {
@@ -35,7 +35,7 @@ class _FeatPageState extends State<FeatPage> {
       ),
 
       // Menunggu data dari API.
-      body: FutureBuilder<List<TeamModel>>(
+      body: FutureBuilder<List<Team>>(
         future: futureTeams,
         builder: (context, snapshot) {
           // Menampilkan loading selama data diambil.
@@ -78,9 +78,9 @@ class _FeatPageState extends State<FeatPage> {
                 margin: const EdgeInsets.only(bottom: 12),
                 child: ListTile(
                   // Menampilkan logo tim.
-                  leading: team.badge.isNotEmpty
+                  leading: team.strBadge.isNotEmpty
                       ? Image.network(
-                    team.badge,
+                    team.strBadge,
                     width: 50,
                     height: 50,
                     fit: BoxFit.contain,
@@ -98,15 +98,14 @@ class _FeatPageState extends State<FeatPage> {
 
                   // Menampilkan nama tim.
                   title: Text(
-                    team.name,
+                    team.strTeam,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
 
-                  // Menampilkan nama stadion.
                   subtitle: Text(
-                    'Stadion: ${team.stadium}',
+                    'Stadion: ${team.strStadium}',
                   ),
                 ),
               );
