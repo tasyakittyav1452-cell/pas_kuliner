@@ -1,27 +1,15 @@
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../controllers/food_controller.dart';
 import '../models/food_model.dart';
-import 'transaction_page.dart';
+import '../routes.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  // Membuat objek controller makanan.
-  static final FoodController foodController = FoodController();
-
-  // Mengubah angka menjadi format Rupiah.
-  String formatRupiah(int price) {
-    return 'Rp${price.toString().replaceAllMapped(
-      RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
-          (match) => '${match[1]}.',
-    )}';
-  }
-
   @override
   Widget build(BuildContext context) {
-    // Mengambil data makanan dari controller.
-    final List<FoodModel> foods = foodController.getFoods();
+    final controller = Get.put(FoodController());
 
     return Scaffold(
       appBar: AppBar(
@@ -29,13 +17,11 @@ class HomePage extends StatelessWidget {
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
       ),
-
-      // Menampilkan daftar makanan.
       body: ListView.builder(
         padding: const EdgeInsets.all(15),
-        itemCount: foods.length,
+        itemCount: controller.listFood.length,
         itemBuilder: (context, index) {
-          final food = foods[index];
+          final FoodModel food = controller.listFood[index];
 
           return Card(
             margin: const EdgeInsets.only(bottom: 12),
@@ -53,23 +39,14 @@ class HomePage extends StatelessWidget {
               ),
               title: Text(
                 food.name,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-              subtitle: Text(formatRupiah(food.price)),
+              subtitle: Text('Rp${food.price}'),
               trailing: const Icon(Icons.arrow_forward_ios),
 
-              // Membuka halaman transaksi sesuai makanan yang dipilih.
+              // Kirim data makanan ke halaman transaksi lewat arguments.
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => TransactionPage(
-                      food: food,
-                    ),
-                  ),
-                );
+                Get.toNamed(Routes.transaction, arguments: food);
               },
             ),
           );
